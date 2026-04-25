@@ -1,11 +1,6 @@
 import Redis from "ioredis";
 
-const redis = new Redis({
-  host: "redis-11813.c305.ap-south-1-1.ec2.cloud.redislabs.com",
-  port: 11813,
-  username: "default",
-  password: "t9Uj1IdiTONLpKMdXvMRbqCbnonE68t9",
-});
+const redis = new Redis(process.env.REDIS_URL);
 
 redis.on("connect", () => {
   console.log("✅ Redis Connected");
